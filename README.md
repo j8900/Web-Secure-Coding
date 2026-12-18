@@ -1,8 +1,6 @@
 # Web 시큐어코딩
 
-PHP와 MySQL로 만든 게시판 웹 사이트(GGEAR)에 시큐어코딩을 적용한 프로젝트입니다. 회원가입·로그인, 자유 게시판(비회원), 회원 게시판(파일 첨부, 댓글, 추천), 마이페이지 기능이 있습니다.
-
-> 학습용 실습 프로젝트입니다.
+개발한 웹사이트(GGEAR)를 대상으로 시큐어코딩을 적용하였음
 
 ## 폴더 구조
 
@@ -52,7 +50,7 @@ $stmt = mysqli_prepare($con, $sql);
 mysqli_stmt_bind_param($stmt, "sii", $input_search, $limit, $offset);
 ```
 
-### 작성자 본인 확인
+### 작성자 권한 확인
 
 ```php
 $sql = "select num from memboard where num = ? and user_id = ?";
@@ -91,49 +89,4 @@ if (!in_array($ext, $allowed, true)) {
 $file_copy = date("Ymd_His") . "." . $ext;   // 서버 저장명은 새로 생성
 ```
 
-## 남은 과제
 
-코드를 검토해 보니 아래 항목은 아직 조치되지 않았습니다.
-
-- **로그인 테이블명 불일치**: `login_proc.php`는 `user` 테이블을 조회하고, 회원가입과 마이페이지는 `users` 테이블을 사용합니다.
-- **출력 이스케이프 누락 (XSS)**
-  - `free_edit.php`, `mem_edit.php`: 수정 폼의 제목·본문·작성자
-  - `mem_view.php`: 첨부 파일명
-  - `my/mypage.php`, `my/mypage_edit.php`: 아이디·사용자명·이메일
-  - `main/index.php`: JavaScript 문자열에 넣는 사용자명
-  - `free_search.php`, `mem_search.php`: 페이지 링크의 검색어
-  - `comment_proc.php`, `comment_delete.php`: 스크립트에 그대로 넣는 `board_num`
-- **비밀번호 해시**: 솔트 없는 SHA-256입니다. `password_hash()`와 `password_verify()`로 바꾸는 것이 좋습니다.
-- **로그인 시도 횟수 제한 없음**: 무차별 대입 공격을 막지 못합니다. 자유 게시판의 숫자 4자리 비밀번호도 마찬가지입니다.
-- **자유 게시판 비밀번호**: DB에 평문으로 저장되고, 수정 폼의 hidden 필드에도 그대로 들어갑니다.
-- **CSRF 적용 범위**: 회원정보 수정에만 적용되어 있습니다. 게시글 삭제·추천과 댓글 삭제(GET 요청)에는 토큰이 없습니다.
-- **파일 업로드**
-  - 확장자만 검사하고 MIME 타입이나 파일 내용은 확인하지 않습니다.
-  - 확장자를 대소문자 구분해서 비교합니다.
-  - 같은 초에 올린 파일은 저장 이름이 겹칠 수 있습니다.
-- **파일 업로드 폴더**: 웹 루트 아래에 있습니다.
-- **댓글 목록 쿼리**: `mem_view.php`의 댓글 목록 쿼리는 Prepared Statement를 쓰지 않습니다. 값은 DB에서 읽은 정수입니다.
-- **오류 페이지**: `db_con.php`가 이동시키는 `/error/error.php`가 저장소에 없습니다.
-
-## 실행 방법
-
-1. XAMPP 같은 PHP + MySQL 환경을 준비하고, 프로젝트를 웹 루트에 둡니다.
-2. 예시 파일을 복사해 DB 접속 정보를 입력합니다.
-   ```bash
-   cp db/db_con.example.php db/db_con.php
-   ```
-   ```php
-   $con = mysqli_connect("localhost", "DB_USER", "DB_PASSWORD", "DB_NAME");
-   ```
-3. DB에 다음 테이블을 만듭니다.
-
-   | 테이블 | 용도 |
-   |--------|------|
-   | `users` | 회원 |
-   | `freeboard` | 자유 게시판 |
-   | `memboard` | 회원 게시판 |
-   | `comment` | 댓글 |
-   | `likes` | 추천 |
-
-4. `uploads/` 폴더에 웹 서버의 쓰기 권한을 줍니다.
-5. 브라우저에서 `main/index.php`로 접속합니다.
