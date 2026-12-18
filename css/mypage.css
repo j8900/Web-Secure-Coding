@@ -1,0 +1,81 @@
+/* ===== 기본 레이아웃 ===== */
+body {
+    background-color: #2c2c34;
+    color: #ffeba7;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* 중앙 컨테이너 */
+.mypage-container {
+    width: 420px;
+    margin: 3rem auto;
+    background: #383842;
+    border-radius: 12px;
+    padding: 2rem;
+    box-sizing: border-box;
+    box-shadow: 0 6px 14px rgba(0,0,0,.15);
+    border: 1px solid #555;
+}
+
+/* 제목 */
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== 폼 ===== */
+.mypage-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mypage-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mypage-row label {
+    min-width: 100px;
+    font-weight: 600;
+}
+
+.mypage-row input {
+    flex: 1;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #ffeba7;
+    background: transparent;
+    color: #ffeba7;
+    font-size: 1rem;
+}
+
+.mypage-row input[disabled] {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+/* ===== 버튼 ===== */
+.mypage-actions {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.mypage-actions input[type="button"] {
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #ffeba7;
+    background: transparent;
+    color: #ffeba7;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mypage-actions input[type="button"]:hover {
+    background: #ffeba7;
+    color: #2c2c34;
+}

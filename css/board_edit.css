@@ -1,0 +1,189 @@
+body {
+    background-color: #2c2c34;
+    color: #ffeba7;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.edit-container {
+    width: 80%;
+    margin: 2rem auto;
+    background: #383842;
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    box-sizing: border-box;
+    border: 1px solid #555;
+    box-shadow: 0 6px 14px rgba(0,0,0,.06);
+}
+
+.edit-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.edit-container td, .edit-container th {
+    padding: 0.6rem 0.4rem;
+    vertical-align: top;
+    border-bottom: 1px solid #555;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.edit-form label {
+    font-weight: 600;
+    color: #ffeba7;
+    margin-top: 0.2rem;
+}
+
+.edit-form input[type="text"],
+.edit-form input[type="password"],
+.edit-form input[type="number"],
+.edit-form input[type="search"],
+.edit-form textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #ffeba7;
+    background: transparent;
+    color: #ffeba7;
+    outline: none;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+.edit-form input::placeholder,
+.edit-form textarea::placeholder {
+    color: #bcbcbc;
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus {
+    border-color: #ffe071;
+    box-shadow: 0 0 6px rgba(255, 235, 167, 0.35);
+}
+
+.edit-form textarea {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 320px;  
+    line-height: 1.7;
+    border: 2px solid #ffeba7;
+    border-radius: 12px;   
+    background: #2c2c34; 
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+}
+
+
+.edit-form input[disabled],
+.edit-form input[readonly] {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+
+.edit-form .spacer { height: 8px; }
+
+
+.edit-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.edit-actions input[type="submit"],
+.edit-actions input[type="button"],
+.edit-actions button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #ffeba7;
+    background: transparent;
+    color: #ffeba7;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.edit-actions input[type="submit"]:hover,
+.edit-actions input[type="button"]:hover,
+.edit-actions button:hover {
+    background: #ffeba7;
+    color: #2c2c34;
+}
+
+
+.edit-form select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #ffeba7;
+    background: #2c2c34;
+    color: #ffeba7;
+}
+.edit-form option {
+    background: #2c2c34;
+    color: #ffeba7;
+}
+
+
+a { color: #ffeba7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+
+@media (max-width: 720px) {
+    .edit-container { width: 92%; padding: 1.25rem; }
+}
+
+
+
+.edit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.edit-row label {
+    min-width: 80px;
+    margin: 0;
+    font-weight: 600;
+}
+.edit-row input[type="text"] {
+    flex: 1;
+}
+
+/* edit-row 안의 체크박스 */
+.edit-row input[type="checkbox"] {
+    appearance: none;             /* 브라우저 기본 체크박스 제거 */
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ffeba7;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    margin-left: 10px;
+}
+
+/* 체크 상태 */
+.edit-row input[type="checkbox"]:checked {
+    background-color: #ffeba7;
+}
+
+/* 체크 표시 (✓ 아이콘 모양) */
+.edit-row input[type="checkbox"]:checked::after {
+    content: "✔";
+    font-size: 14px;
+    color: #2c2c34;
+    position: absolute;
+    top: -2px;
+    left: 2px;
+}

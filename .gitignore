@@ -1,0 +1,6 @@
+# DB 접속 정보 (db/db_con.example.php 참고)
+db/db_con.php
+
+# 사용자 업로드 파일 (폴더는 유지)
+uploads/*
+!uploads/.gitkeep

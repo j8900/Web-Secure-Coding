@@ -1,0 +1,45 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+header .container {
+    width: 1140px;
+    margin: 0 auto;
+}
+
+header {
+    width: 100%;
+    padding: 1rem;
+    background-color: #1f2029;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+header nav ul { display: flex; }
+
+header nav ul li {
+    padding: 10px;
+    list-style: none;
+}
+
+header button {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    line-height: 1.2;
+    color:#ffeba7;
+}
+
+header h1 button {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+header nav ul li button { font-size: 1.2rem; }
